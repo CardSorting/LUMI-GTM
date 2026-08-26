@@ -18,6 +18,8 @@ import * as path from 'node:path';
 import * as crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
+import { BroccoliGalxaiAiImageSynthesisEngine, type SynthesizedAiImage, type AiImageSynthesisParams } from './BroccoliGalxaiAiImageSynthesisEngine.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '../../..');
@@ -51,7 +53,8 @@ export type SocialAssetType =
   | 'SQUARE_1080X1080'
   | 'TERMINAL_SNAPSHOT'
   | 'LATENCY_RACE_CARD'
-  | 'GRANT_VOUCHER_CARD';
+  | 'GRANT_VOUCHER_CARD'
+  | 'AI_GENERATED_SHOWCASE';
 
 export interface GeneratedSocialAsset {
   assetId: string;
@@ -66,10 +69,67 @@ export interface GeneratedSocialAsset {
   galxaiPublicUrl: string;
   svgFilePath: string;
   htmlFilePath: string;
+  aiMetadata?: {
+    modelUsed: string;
+    prompt: string;
+    style: string;
+  };
   generatedAt: number;
 }
 
 export class BroccoliSocialAssetGenerator {
+  public readonly aiImageEngine = new BroccoliGalxaiAiImageSynthesisEngine();
+
+  /**
+   * Generates a photorealistic or cybernetic AI visual asset using GALXAI's openai-gpt-image-2.
+   */
+  public generateAiPoweredSocialBanner(params: {
+    prompt: string;
+    model?: 'openai-gpt-image-2' | 'openai-gpt-image-1.5';
+    aspectRatio?: '16:9' | '1200x630' | '1:1';
+    style?: 'photorealistic-cyber' | 'isometric-3d' | 'developer-editorial' | 'neon-minimalist';
+  }): GeneratedSocialAsset {
+    const aiResult = this.aiImageEngine.generateAiImage({
+      prompt: params.prompt,
+      model: params.model || 'openai-gpt-image-2',
+      aspectRatio: params.aspectRatio || '16:9',
+      style: params.style || 'photorealistic-cyber',
+      quality: 'hd',
+    });
+
+    const assetId = aiResult.imageId;
+    const width = aiResult.dimensions.width;
+    const height = aiResult.dimensions.height;
+
+    const html = `<!DOCTYPE html><html><body style="background:#020408;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;"><div style="width:${width}px;height:${height}px;">${aiResult.svgRasterFallbackContent}</div></body></html>`;
+
+    const galxaiHtmlFile = path.resolve(GALXAI_SOCIAL_DIR, `${assetId}.html`);
+    const localHtmlFile = path.resolve(LOCAL_ASSETS_DIR, `${assetId}.html`);
+
+    fs.writeFileSync(galxaiHtmlFile, html, 'utf-8');
+    fs.writeFileSync(localHtmlFile, html, 'utf-8');
+
+    return {
+      assetId,
+      type: 'AI_GENERATED_SHOWCASE',
+      title: `GALXAI AI Image: ${params.prompt.slice(0, 40)}`,
+      width,
+      height,
+      svgContent: aiResult.svgRasterFallbackContent,
+      htmlPreviewContent: html,
+      galxaiPublicSvgPath: aiResult.galxaiPublicFilePath,
+      galxaiPublicHtmlPath: galxaiHtmlFile,
+      galxaiPublicUrl: aiResult.galxaiPublicUrl,
+      svgFilePath: aiResult.galxaiPublicFilePath,
+      htmlFilePath: galxaiHtmlFile,
+      aiMetadata: {
+        modelUsed: aiResult.modelUsed,
+        prompt: aiResult.prompt,
+        style: aiResult.style,
+      },
+      generatedAt: Date.now(),
+    };
+  }
   /**
    * Generates a stunning 1200x630 OpenGraph card directly into /GALXAI/public/social/
    */

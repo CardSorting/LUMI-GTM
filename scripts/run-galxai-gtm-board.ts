@@ -77,6 +77,7 @@ import { BroccoliViralCampaignCompiler, type ViralSocialCampaignPackage } from '
 import { BroccoliSocialConversionTracker, type SocialPerformanceMetrics } from '../src/integrations/social/BroccoliSocialConversionTracker.js';
 import { BroccoliBrandVoiceGovernanceEngine, type BrandAuditResult } from '../src/integrations/social/BroccoliBrandVoiceGovernanceEngine.js';
 import { BroccoliDiscordGatewayOrchestrator, type DiscordServerTemplate, type BroadcastedDiscordEmbed } from '../src/integrations/discord/BroccoliDiscordGatewayOrchestrator.js';
+import { BroccoliGalxaiAiImageSynthesisEngine, type SynthesizedAiImage } from '../src/integrations/social/BroccoliGalxaiAiImageSynthesisEngine.js';
 import { GalxaiPrDispatcher, type GeneratedPullRequest } from '../src/integrations/pr/GalxaiPrDispatcher.js';
 import { GalxaiPublicPrPressEngine, type PressReleasePackage } from '../src/integrations/pr/GalxaiPublicPrPressEngine.js';
 
@@ -220,6 +221,7 @@ export class GalxaiGtmBoardOrchestrator {
   public readonly socialTracker = new BroccoliSocialConversionTracker();
   public readonly brandVoiceEngine = new BroccoliBrandVoiceGovernanceEngine();
   public readonly discordGateway = new BroccoliDiscordGatewayOrchestrator();
+  public readonly aiImageEngine = new BroccoliGalxaiAiImageSynthesisEngine();
   public readonly prDispatcher = new GalxaiPrDispatcher();
   public readonly pressEngine = new GalxaiPublicPrPressEngine();
 
