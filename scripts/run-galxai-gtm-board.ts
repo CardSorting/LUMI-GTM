@@ -72,6 +72,9 @@ import { BroccoliDeliverabilityHealthMonitor, type DeliverabilityHealthScorecard
 import { BroccoliCryptographicConsentLedger, type ConsentRecord } from '../src/integrations/comms/BroccoliCryptographicConsentLedger.js';
 import { BroccoliOneClickUnsubscribeEndpoint, type OneClickUnsubscribeResponse } from '../src/integrations/comms/BroccoliOneClickUnsubscribeEndpoint.js';
 import { BroccoliJurisdictionDisclaimerEngine, type JurisdictionDisclaimerResult } from '../src/integrations/comms/BroccoliJurisdictionDisclaimerEngine.js';
+import { BroccoliSocialAssetGenerator, type GeneratedSocialAsset } from '../src/integrations/social/BroccoliSocialAssetGenerator.js';
+import { BroccoliViralCampaignCompiler, type ViralSocialCampaignPackage } from '../src/integrations/social/BroccoliViralCampaignCompiler.js';
+import { BroccoliSocialConversionTracker, type SocialPerformanceMetrics } from '../src/integrations/social/BroccoliSocialConversionTracker.js';
 import { GalxaiPrDispatcher, type GeneratedPullRequest } from '../src/integrations/pr/GalxaiPrDispatcher.js';
 import { GalxaiPublicPrPressEngine, type PressReleasePackage } from '../src/integrations/pr/GalxaiPublicPrPressEngine.js';
 
@@ -210,6 +213,9 @@ export class GalxaiGtmBoardOrchestrator {
   public readonly consentLedger = new BroccoliCryptographicConsentLedger();
   public readonly unsubEndpoint = new BroccoliOneClickUnsubscribeEndpoint();
   public readonly jurisdictionEngine = new BroccoliJurisdictionDisclaimerEngine();
+  public readonly socialAssetGen = new BroccoliSocialAssetGenerator();
+  public readonly viralCampaignCompiler = new BroccoliViralCampaignCompiler();
+  public readonly socialTracker = new BroccoliSocialConversionTracker();
   public readonly prDispatcher = new GalxaiPrDispatcher();
   public readonly pressEngine = new GalxaiPublicPrPressEngine();
 

@@ -39,9 +39,9 @@ async function runGtmBoardValidation() {
   console.log(`\n\x1b[1m\x1b[36m🧪 Running LUMI-GTM Autonomous GTM Board, Sales Machine & Multi-Touch Inbound Suite...\x1b[0m\n`);
 
   // ==========================================
-  // Section 1: Verify the 7 GTM Agent SOULs
+  // Section 1: Verify the 11 GTM Agent SOULs
   // ==========================================
-  console.log(`\x1b[1m[1/7] Verifying 7 GTM Agent SOUL Manifests...\x1b[0m`);
+  console.log(`\x1b[1m[1/7] Verifying 11 GTM Agent SOUL Manifests...\x1b[0m`);
   const expectedSouls = [
     'gtm-orchestrator.soul.md',
     'gtm-content-architect.soul.md',
@@ -51,6 +51,9 @@ async function runGtmBoardValidation() {
     'gtm-devrel-sentinel.soul.md',
     'gtm-deal-closer.soul.md',
     'gtm-indie-outreach-sentinel.soul.md',
+    'gtm-creative-director.soul.md',
+    'gtm-visual-designer.soul.md',
+    'gtm-social-copywriter.soul.md',
   ];
 
   for (const soulFile of expectedSouls) {
@@ -65,9 +68,9 @@ async function runGtmBoardValidation() {
   }
 
   // ==========================================
-  // Section 2: Verify the 10 GTM Skills Drop Vault
+  // Section 2: Verify the 12 GTM Skills Drop Vault
   // ==========================================
-  console.log(`\n\x1b[1m[2/7] Verifying 10 GTM Skills Drop Vault...\x1b[0m`);
+  console.log(`\n\x1b[1m[2/7] Verifying 12 GTM Skills Drop Vault...\x1b[0m`);
   const expectedSkills = [
     'gtm-roi-calculator/SKILL.md',
     'gtm-lead-scanner/SKILL.md',
@@ -79,6 +82,8 @@ async function runGtmBoardValidation() {
     'gtm-sales-cadence-generator/SKILL.md',
     'gtm-pipeline-crm/SKILL.md',
     'gtm-inbound-capturer/SKILL.md',
+    'gtm-social-designer/SKILL.md',
+    'gtm-viral-copywriter/SKILL.md',
   ];
 
   for (const skillRelPath of expectedSkills) {
@@ -703,6 +708,23 @@ async function runGtmBoardValidation() {
   const caDisclaimer = orchestrator.jurisdictionEngine.generateJurisdictionDisclaimer('founder@montreal-ai.ca');
   const euDisclaimer = orchestrator.jurisdictionEngine.generateJurisdictionDisclaimer('cto@berlin-ml.de');
   assert('Dynamic Multi-Jurisdiction Statutory Legal Notice Engine Active', caDisclaimer.jurisdiction === 'CA_CASL' && euDisclaimer.jurisdiction === 'EU_UK_GDPR' && fs.existsSync(caDisclaimer.disclaimerFilePath), `CA: CASL CEM Notice, EU: GDPR Art 6(1)(f) Notice Verified`);
+
+  // 63. High-DPI Social Graphic & Visual Card Synthesizer
+  const ogAsset = orchestrator.socialAssetGen.generateOpenGraphCard({
+    title: 'Stop Paying 45% Retail LLM Markup',
+    subtitle: 'Anycast Wholesale Routing for OpenAI & Anthropic Models',
+    highlightMetric: '-45% OFF',
+    submetric: 'Sub-15ms Anycast TTFT Across 8 Global PoPs',
+  });
+  assert('High-DPI Social Graphic & Visual Card Synthesizer Active', ogAsset.width === 1200 && ogAsset.height === 630 && fs.existsSync(ogAsset.svgFilePath) && fs.existsSync(ogAsset.htmlFilePath), `Asset: ${ogAsset.assetId} (${ogAsset.width}x${ogAsset.height} SVG + HTML Preview Active)`);
+
+  // 64. Omnichannel Viral Social Campaign Compiler
+  const viralCampaign = orchestrator.viralCampaignCompiler.compileWholesaleArbitrageCampaign();
+  assert('Omnichannel Viral Social Campaign Compiler Active', viralCampaign.twitterThread.length === 5 && viralCampaign.visualAssets.length === 3 && fs.existsSync(viralCampaign.campaignBundlePath), `Campaign: ${viralCampaign.campaignId} (5-Part X Thread, LinkedIn, Reddit & DevShort Script Compiled)`);
+
+  // 65. Social Conversion & Viral K-Factor Attribution Tracker
+  const socialMetrics = orchestrator.socialTracker.getPerformanceMetrics();
+  assert('Social Conversion & Viral Attribution Tracker Active', socialMetrics.clickThroughRatePercentage >= 8.0 && socialMetrics.viralKFactor >= 1.2 && fs.existsSync(socialMetrics.reportFilePath), `Impressions: ${socialMetrics.totalEstimatedImpressions.toLocaleString()}, CTR: ${socialMetrics.clickThroughRatePercentage}%, K-Factor: ${socialMetrics.viralKFactor} (Viral Loop Certified)`);
 
   // Final Summary
   const passedCount = assertions.filter((a) => a.passed).length;
