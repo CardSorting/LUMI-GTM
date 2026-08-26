@@ -75,6 +75,7 @@ import { BroccoliJurisdictionDisclaimerEngine, type JurisdictionDisclaimerResult
 import { BroccoliSocialAssetGenerator, type GeneratedSocialAsset } from '../src/integrations/social/BroccoliSocialAssetGenerator.js';
 import { BroccoliViralCampaignCompiler, type ViralSocialCampaignPackage } from '../src/integrations/social/BroccoliViralCampaignCompiler.js';
 import { BroccoliSocialConversionTracker, type SocialPerformanceMetrics } from '../src/integrations/social/BroccoliSocialConversionTracker.js';
+import { BroccoliBrandVoiceGovernanceEngine, type BrandAuditResult } from '../src/integrations/social/BroccoliBrandVoiceGovernanceEngine.js';
 import { GalxaiPrDispatcher, type GeneratedPullRequest } from '../src/integrations/pr/GalxaiPrDispatcher.js';
 import { GalxaiPublicPrPressEngine, type PressReleasePackage } from '../src/integrations/pr/GalxaiPublicPrPressEngine.js';
 
@@ -216,6 +217,7 @@ export class GalxaiGtmBoardOrchestrator {
   public readonly socialAssetGen = new BroccoliSocialAssetGenerator();
   public readonly viralCampaignCompiler = new BroccoliViralCampaignCompiler();
   public readonly socialTracker = new BroccoliSocialConversionTracker();
+  public readonly brandVoiceEngine = new BroccoliBrandVoiceGovernanceEngine();
   public readonly prDispatcher = new GalxaiPrDispatcher();
   public readonly pressEngine = new GalxaiPublicPrPressEngine();
 

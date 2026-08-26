@@ -39,9 +39,9 @@ async function runGtmBoardValidation() {
   console.log(`\n\x1b[1m\x1b[36m🧪 Running LUMI-GTM Autonomous GTM Board, Sales Machine & Multi-Touch Inbound Suite...\x1b[0m\n`);
 
   // ==========================================
-  // Section 1: Verify the 11 GTM Agent SOULs
+  // Section 1: Verify the 12 GTM Agent SOULs
   // ==========================================
-  console.log(`\x1b[1m[1/7] Verifying 11 GTM Agent SOUL Manifests...\x1b[0m`);
+  console.log(`\x1b[1m[1/7] Verifying 12 GTM Agent SOUL Manifests...\x1b[0m`);
   const expectedSouls = [
     'gtm-orchestrator.soul.md',
     'gtm-content-architect.soul.md',
@@ -54,6 +54,7 @@ async function runGtmBoardValidation() {
     'gtm-creative-director.soul.md',
     'gtm-visual-designer.soul.md',
     'gtm-social-copywriter.soul.md',
+    'gtm-marketing-director.soul.md',
   ];
 
   for (const soulFile of expectedSouls) {
@@ -68,9 +69,9 @@ async function runGtmBoardValidation() {
   }
 
   // ==========================================
-  // Section 2: Verify the 12 GTM Skills Drop Vault
+  // Section 2: Verify the 13 GTM Skills Drop Vault
   // ==========================================
-  console.log(`\n\x1b[1m[2/7] Verifying 12 GTM Skills Drop Vault...\x1b[0m`);
+  console.log(`\n\x1b[1m[2/7] Verifying 13 GTM Skills Drop Vault...\x1b[0m`);
   const expectedSkills = [
     'gtm-roi-calculator/SKILL.md',
     'gtm-lead-scanner/SKILL.md',
@@ -84,6 +85,7 @@ async function runGtmBoardValidation() {
     'gtm-inbound-capturer/SKILL.md',
     'gtm-social-designer/SKILL.md',
     'gtm-viral-copywriter/SKILL.md',
+    'gtm-brand-voice-governor/SKILL.md',
   ];
 
   for (const skillRelPath of expectedSkills) {
@@ -725,6 +727,14 @@ async function runGtmBoardValidation() {
   // 65. Social Conversion & Viral K-Factor Attribution Tracker
   const socialMetrics = orchestrator.socialTracker.getPerformanceMetrics();
   assert('Social Conversion & Viral Attribution Tracker Active', socialMetrics.clickThroughRatePercentage >= 8.0 && socialMetrics.viralKFactor >= 1.2 && fs.existsSync(socialMetrics.reportFilePath), `Impressions: ${socialMetrics.totalEstimatedImpressions.toLocaleString()}, CTR: ${socialMetrics.clickThroughRatePercentage}%, K-Factor: ${socialMetrics.viralKFactor} (Viral Loop Certified)`);
+
+  // 66. Master Company Voice, Brand Persona & Fluff Scrubber Engine
+  const brandAudit = orchestrator.brandVoiceEngine.auditBrandVoice({
+    copyText: 'Sovereign Anycast wholesale proxy slashes TTFT streaming latency to 13.9ms with a 1-line .env drop-in and delivers 45% lower token pricing with 99.999% SLA.',
+    targetPersona: 'DEVELOPER',
+    contextTouchpoint: 'Twitter_Thread',
+  });
+  assert('Master Company Voice, Brand Persona & Fluff Scrubber Active', brandAudit.passed && brandAudit.voiceAlignmentScore >= 90 && fs.existsSync(brandAudit.brandCertificatePath), `VAS Score: ${brandAudit.voiceAlignmentScore}/100 (Fluff scrubbed: ${brandAudit.detectedFluffBuzzwords.length}, Cert: ${brandAudit.auditId})`);
 
   // Final Summary
   const passedCount = assertions.filter((a) => a.passed).length;
