@@ -86,6 +86,7 @@ async function runGtmBoardValidation() {
     'gtm-social-designer/SKILL.md',
     'gtm-viral-copywriter/SKILL.md',
     'gtm-brand-voice-governor/SKILL.md',
+    'gtm-social-calendar-manager/SKILL.md',
   ];
 
   for (const skillRelPath of expectedSkills) {
@@ -764,6 +765,10 @@ async function runGtmBoardValidation() {
     aspectRatio: '1200x630',
   });
   assert('GALXAI AI Image Synthesis Engine (openai-gpt-image-2) Active', aiImage.modelUsed === 'openai-gpt-image-2' && fs.existsSync(aiImage.galxaiPublicFilePath) && aiImage.galxaiPublicUrl.startsWith('https://galx.ai/ai-generated/') && fs.existsSync(aiBanner.galxaiPublicSvgPath), `Model: ${aiImage.modelUsed} (${aiImage.dimensions.width}x${aiImage.dimensions.height} HD 4K Asset Hosted in /GALXAI/public/ai-generated/)`);
+
+  // 69. 30-Day Rolling Social Media Content Calendar & Discord Multi-Agent Coordination Engine
+  const contentCalendar = orchestrator.contentCalendarEngine.generateThirtyDayCalendar();
+  assert('30-Day Rolling Social Content Calendar & Discord Coordination Active', contentCalendar.slots.length === 16 && fs.existsSync(contentCalendar.calendarFilePath) && contentCalendar.slots[0].discordMessages.length === 2 && fs.existsSync(contentCalendar.slots[0].visualAsset.galxaiPublicSvgPath), `Calendar: ${contentCalendar.calendarId} (16 Scheduled Drops across 4 Pillars, Discord Threads Active in #social-thread-approvals & #svg-asset-gallery)`);
 
   // Final Summary
   const passedCount = assertions.filter((a) => a.passed).length;
