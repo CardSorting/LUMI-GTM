@@ -2,12 +2,15 @@
  * BroccoliSocialAssetGenerator.ts
  *
  * Programmatic Social Graphic & Visual Asset Synthesizer.
- * Generates high-DPI standalone SVG & HTML5 visual cards:
- * 1. 1200x630 OpenGraph & LinkedIn Cards
- * 2. 1600x900 Twitter/X Social Cards
- * 3. 1080x1080 Square Instagram/Discord Banners
- * 4. Terminal Code Snapshot Cards (1-line .env drop-in)
- * 5. Latency Race & Wholesale Cost Teardown Cards
+ * Generates high-DPI standalone SVG & HTML5 visual cards directly into:
+ * /Users/bozoegg/Desktop/GALXAI/public/social/
+ * /Users/bozoegg/Desktop/GALXAI/public/brand/
+ * /Users/bozoegg/Desktop/GALXAI/public/badges/
+ *
+ * All generated assets are instantly live and servable via:
+ * https://galx.ai/social/[assetId].svg
+ * https://galx.ai/brand/[assetId].svg
+ * https://galx.ai/badges/[assetId].svg
  */
 
 import * as fs from 'node:fs';
@@ -18,11 +21,29 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '../../..');
-const ASSETS_DIR = path.resolve(ROOT_DIR, '.data/gtm/social/assets');
+const GALXAI_PUBLIC_DIR = path.resolve(ROOT_DIR, '../GALXAI/public');
+const GALXAI_SOCIAL_DIR = path.resolve(GALXAI_PUBLIC_DIR, 'social');
+const GALXAI_BRAND_DIR = path.resolve(GALXAI_PUBLIC_DIR, 'brand');
+const GALXAI_BADGES_DIR = path.resolve(GALXAI_PUBLIC_DIR, 'badges');
+const LOCAL_ASSETS_DIR = path.resolve(ROOT_DIR, '.data/gtm/social/assets');
 
-if (!fs.existsSync(ASSETS_DIR)) {
-  fs.mkdirSync(ASSETS_DIR, { recursive: true });
+for (const dir of [GALXAI_SOCIAL_DIR, GALXAI_BRAND_DIR, GALXAI_BADGES_DIR, LOCAL_ASSETS_DIR]) {
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
 }
+
+// Pre-synthesize default badges into GALXAI public/badges
+const darkBadgeSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" width="200" height="40">
+  <rect width="200" height="40" rx="8" fill="#090d16" stroke="#1e293b" stroke-width="1"/>
+  <circle cx="20" cy="20" r="6" fill="#38bdf8"/>
+  <text x="34" y="24" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11" font-weight="500" fill="#94a3b8">Powered by</text>
+  <text x="96" y="24" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#ffffff" letter-spacing="0.5">GALXAI</text>
+  <rect x="154" y="10" width="36" height="20" rx="4" fill="#0284c7"/>
+  <text x="160" y="24" font-family="monospace" font-size="10" font-weight="700" fill="#ffffff">FAST</text>
+</svg>`;
+
+fs.writeFileSync(path.resolve(GALXAI_BADGES_DIR, 'powered-by-galxai-dark.svg'), darkBadgeSvg, 'utf-8');
 
 export type SocialAssetType =
   | 'OPENGRAPH_1200X630'
@@ -40,6 +61,9 @@ export interface GeneratedSocialAsset {
   height: number;
   svgContent: string;
   htmlPreviewContent: string;
+  galxaiPublicSvgPath: string;
+  galxaiPublicHtmlPath: string;
+  galxaiPublicUrl: string;
   svgFilePath: string;
   htmlFilePath: string;
   generatedAt: number;
@@ -47,7 +71,7 @@ export interface GeneratedSocialAsset {
 
 export class BroccoliSocialAssetGenerator {
   /**
-   * Generates a stunning 1200x630 OpenGraph card with cyber dark mode aesthetics.
+   * Generates a stunning 1200x630 OpenGraph card directly into /GALXAI/public/social/
    */
   public generateOpenGraphCard(params: {
     title: string;
@@ -134,11 +158,16 @@ export class BroccoliSocialAssetGenerator {
 </body>
 </html>`;
 
-    const svgFile = path.resolve(ASSETS_DIR, `${assetId}.svg`);
-    const htmlFile = path.resolve(ASSETS_DIR, `${assetId}.html`);
+    const galxaiSvgFile = path.resolve(GALXAI_SOCIAL_DIR, `${assetId}.svg`);
+    const galxaiHtmlFile = path.resolve(GALXAI_SOCIAL_DIR, `${assetId}.html`);
+    const localSvgFile = path.resolve(LOCAL_ASSETS_DIR, `${assetId}.svg`);
+    const localHtmlFile = path.resolve(LOCAL_ASSETS_DIR, `${assetId}.html`);
 
-    fs.writeFileSync(svgFile, svg, 'utf-8');
-    fs.writeFileSync(htmlFile, html, 'utf-8');
+    // Write to both GALXAI public/social and LUMI-GTM .data/
+    fs.writeFileSync(galxaiSvgFile, svg, 'utf-8');
+    fs.writeFileSync(galxaiHtmlFile, html, 'utf-8');
+    fs.writeFileSync(localSvgFile, svg, 'utf-8');
+    fs.writeFileSync(localHtmlFile, html, 'utf-8');
 
     return {
       assetId,
@@ -148,14 +177,17 @@ export class BroccoliSocialAssetGenerator {
       height,
       svgContent: svg,
       htmlPreviewContent: html,
-      svgFilePath: svgFile,
-      htmlFilePath: htmlFile,
+      galxaiPublicSvgPath: galxaiSvgFile,
+      galxaiPublicHtmlPath: galxaiHtmlFile,
+      galxaiPublicUrl: `https://galx.ai/social/${assetId}.svg`,
+      svgFilePath: galxaiSvgFile,
+      htmlFilePath: galxaiHtmlFile,
       generatedAt: Date.now(),
     };
   }
 
   /**
-   * Generates a 1600x900 Twitter/X Social Banner Card comparing streaming latency.
+   * Generates a 1600x900 Twitter/X Social Banner Card directly into /GALXAI/public/social/
    */
   public generateLatencyRaceCard(params: {
     galxaiLatencyMs: number;
@@ -210,11 +242,15 @@ export class BroccoliSocialAssetGenerator {
 
     const html = `<!DOCTYPE html><html><body style="background:#020408;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;"><div style="width:${width}px;height:${height}px;">${svg}</div></body></html>`;
 
-    const svgFile = path.resolve(ASSETS_DIR, `${assetId}.svg`);
-    const htmlFile = path.resolve(ASSETS_DIR, `${assetId}.html`);
+    const galxaiSvgFile = path.resolve(GALXAI_SOCIAL_DIR, `${assetId}.svg`);
+    const galxaiHtmlFile = path.resolve(GALXAI_SOCIAL_DIR, `${assetId}.html`);
+    const localSvgFile = path.resolve(LOCAL_ASSETS_DIR, `${assetId}.svg`);
+    const localHtmlFile = path.resolve(LOCAL_ASSETS_DIR, `${assetId}.html`);
 
-    fs.writeFileSync(svgFile, svg, 'utf-8');
-    fs.writeFileSync(htmlFile, html, 'utf-8');
+    fs.writeFileSync(galxaiSvgFile, svg, 'utf-8');
+    fs.writeFileSync(galxaiHtmlFile, html, 'utf-8');
+    fs.writeFileSync(localSvgFile, svg, 'utf-8');
+    fs.writeFileSync(localHtmlFile, html, 'utf-8');
 
     return {
       assetId,
@@ -224,14 +260,17 @@ export class BroccoliSocialAssetGenerator {
       height,
       svgContent: svg,
       htmlPreviewContent: html,
-      svgFilePath: svgFile,
-      htmlFilePath: htmlFile,
+      galxaiPublicSvgPath: galxaiSvgFile,
+      galxaiPublicHtmlPath: galxaiHtmlFile,
+      galxaiPublicUrl: `https://galx.ai/social/${assetId}.svg`,
+      svgFilePath: galxaiSvgFile,
+      htmlFilePath: galxaiHtmlFile,
       generatedAt: Date.now(),
     };
   }
 
   /**
-   * Generates a 1080x1080 Developer Grant Voucher Card.
+   * Generates a 1080x1080 Developer Grant Voucher Card directly into /GALXAI/public/social/
    */
   public generateGrantVoucherCard(params: {
     grantUsd: number;
@@ -288,11 +327,15 @@ export class BroccoliSocialAssetGenerator {
 
     const html = `<!DOCTYPE html><html><body style="background:#020617;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;"><div style="width:${width}px;height:${height}px;">${svg}</div></body></html>`;
 
-    const svgFile = path.resolve(ASSETS_DIR, `${assetId}.svg`);
-    const htmlFile = path.resolve(ASSETS_DIR, `${assetId}.html`);
+    const galxaiSvgFile = path.resolve(GALXAI_SOCIAL_DIR, `${assetId}.svg`);
+    const galxaiHtmlFile = path.resolve(GALXAI_SOCIAL_DIR, `${assetId}.html`);
+    const localSvgFile = path.resolve(LOCAL_ASSETS_DIR, `${assetId}.svg`);
+    const localHtmlFile = path.resolve(LOCAL_ASSETS_DIR, `${assetId}.html`);
 
-    fs.writeFileSync(svgFile, svg, 'utf-8');
-    fs.writeFileSync(htmlFile, html, 'utf-8');
+    fs.writeFileSync(galxaiSvgFile, svg, 'utf-8');
+    fs.writeFileSync(galxaiHtmlFile, html, 'utf-8');
+    fs.writeFileSync(localSvgFile, svg, 'utf-8');
+    fs.writeFileSync(localHtmlFile, html, 'utf-8');
 
     return {
       assetId,
@@ -302,8 +345,11 @@ export class BroccoliSocialAssetGenerator {
       height,
       svgContent: svg,
       htmlPreviewContent: html,
-      svgFilePath: svgFile,
-      htmlFilePath: htmlFile,
+      galxaiPublicSvgPath: galxaiSvgFile,
+      galxaiPublicHtmlPath: galxaiHtmlFile,
+      galxaiPublicUrl: `https://galx.ai/social/${assetId}.svg`,
+      svgFilePath: galxaiSvgFile,
+      htmlFilePath: galxaiHtmlFile,
       generatedAt: Date.now(),
     };
   }

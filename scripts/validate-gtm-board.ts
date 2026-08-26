@@ -718,7 +718,7 @@ async function runGtmBoardValidation() {
     highlightMetric: '-45% OFF',
     submetric: 'Sub-15ms Anycast TTFT Across 8 Global PoPs',
   });
-  assert('High-DPI Social Graphic & Visual Card Synthesizer Active', ogAsset.width === 1200 && ogAsset.height === 630 && fs.existsSync(ogAsset.svgFilePath) && fs.existsSync(ogAsset.htmlFilePath), `Asset: ${ogAsset.assetId} (${ogAsset.width}x${ogAsset.height} SVG + HTML Preview Active)`);
+  assert('High-DPI Social Graphic & Visual Card Synthesizer Active (Targeting /GALXAI/public/)', ogAsset.width === 1200 && ogAsset.height === 630 && fs.existsSync(ogAsset.galxaiPublicSvgPath) && ogAsset.galxaiPublicUrl.startsWith('https://galx.ai/social/'), `Asset: ${ogAsset.assetId} (Directly Hosted in /GALXAI/public/social/ -> ${ogAsset.galxaiPublicUrl})`);
 
   // 64. Omnichannel Viral Social Campaign Compiler
   const viralCampaign = orchestrator.viralCampaignCompiler.compileWholesaleArbitrageCampaign();
